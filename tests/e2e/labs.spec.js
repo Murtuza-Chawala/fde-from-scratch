@@ -39,6 +39,20 @@ test('diagnostic can be completed with the keyboard', async ({ page }) => {
   await expect(tile).toContainText('Continue');
 });
 
+test('one repeated answer key cannot achieve a perfect diagnostic score', async ({ page }) => {
+  await page.goto('#/labs/diagnostic');
+  for (let i = 1; i <= diagnosticQuestions.length; i++) {
+    await expect(page.locator('.quiz-top')).toContainText(`QUESTION ${String(i).padStart(2, '0')}`);
+    await page.keyboard.press('3');
+  }
+  await page.click('[data-action="quiz-finish"]');
+  await expect(page.locator('.score-big')).toBeVisible();
+  const displayedScore = Number((await page.locator('.score-big').textContent()).split('/')[0]);
+  expect(displayedScore).toBeLessThan(85);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('fde_quiz_answers'))))
+    .toEqual(Object.fromEntries(diagnosticQuestions.map((q) => [q.id, q.options[2].score])));
+});
+
 test('equal pillar scores show as balanced, without a Focus chip or gap panel', async ({ page }) => {
   // The shared seedProgress() runs first and only seeds once, so set the answers directly.
   const answers = Object.fromEntries(diagnosticQuestions.map((q) => [q.id, 5]));

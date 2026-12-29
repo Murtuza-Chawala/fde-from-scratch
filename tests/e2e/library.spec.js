@@ -25,7 +25,7 @@ test('a diagnostic link opens the full skill list without the previous filters',
   await seedProgress(page, {
     fde_diag_done: true,
     fde_quiz_answers: Object.fromEntries(diagnosticQuestions.map((q) => [
-      q.id, q.options[q.pillar === 'client_diplomacy' ? 0 : 2].score
+      q.id, (q.pillar === 'client_diplomacy' ? Math.min : Math.max)(...q.options.map((o) => o.score))
     ]))
   });
   await page.goto('#/library');
