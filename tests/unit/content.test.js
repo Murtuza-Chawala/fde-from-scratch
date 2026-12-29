@@ -2,6 +2,8 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { orientationLessons } from '../../src/data/foundations.js';
 import { diagnosticQuestions, diagnosticPillars, calculateDiagnosticResult } from '../../src/data/diagnostic.js';
 import { experienceLevels } from '../../src/data/roadmaps.js';
 import { companyPlaybooks } from '../../src/data/companies.js';
@@ -13,6 +15,16 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 test('content validator passes', () => {
   const r = spawnSync(process.execPath, ['scripts/validate.mjs'], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr || r.stdout);
+});
+
+test('track-switch guidance does not promise that milestones count toward another track', () => {
+  const main = readFileSync(new URL('../../src/main.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(main, /your checkmarks carry over|checkmarks kept/);
+  assert.match(main, /Each track has its own milestones/);
+  assert.equal((main.match(/Your progress on the other track is saved\./g) || []).length, 2);
+  const lessons = JSON.stringify(orientationLessons);
+  assert.doesNotMatch(lessons, /your checkmarks are kept/);
+  assert.match(lessons, /progress on that track is saved for when you come back/);
 });
 
 describe('diagnostic scoring', () => {

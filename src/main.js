@@ -576,7 +576,7 @@ function viewHome() {
         <div class="section-head">
           <span class="eyebrow">// Where are you starting from?</span>
           <h2>Pick a track that fits today</h2>
-          <p>You can switch any time — your checkmarks carry over.</p>
+          <p>You can switch any time. Each track has its own milestones, and your progress on this one is kept for when you come back.</p>
         </div>
         <div class="track-grid">
           ${Object.values(experienceLevels).map((r) => `
@@ -1779,7 +1779,7 @@ function adoptRole(roleId) {
 
 const ACTIONS = {
   'home-pick'(el) {
-    if (state.onboarded) { adoptRole(el.dataset.role); toast('Track switched — checkmarks kept.'); location.hash = '#/journey'; }
+    if (state.onboarded) { adoptRole(el.dataset.role); toast('Track switched. Your progress on the other track is saved.'); location.hash = '#/journey'; }
     else { state.onboard = { step: 2, role: el.dataset.role, target: state.target }; location.hash = '#/start'; }
   },
   'pick-role'(el) { state.onboard.role = el.dataset.role; rerender(); },
@@ -1820,7 +1820,7 @@ const ACTIONS = {
     rerender(); window.scrollTo({ top: 0 });
   },
   'quiz-reset'() { state.quiz = {}; state.quizIndex = 0; persist('fde_quiz_answers', 'quiz'); rerender(); window.scrollTo({ top: 0 }); },
-  'adopt-role'(el) { adoptRole(el.dataset.role); toast('Journey switched — checkmarks kept.'); location.hash = '#/journey'; },
+  'adopt-role'(el) { adoptRole(el.dataset.role); toast('Track switched. Your progress on the other track is saved.'); location.hash = '#/journey'; },
   'sim-pick'(el) {
     const run = state.sim; const sim = simulations.find((s) => s.id === run.id);
     const opt = sim.stages[run.idx].options.find((o) => o.id === el.dataset.id);

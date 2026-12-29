@@ -363,7 +363,7 @@ export const orientationLessons = [
     summary: "The route, the labs, and how to turn each phase into proof for your portfolio.",
     blocks: [
       { type: "list", items: [
-        "Pick a track that matches where you are today. You can switch any time; your checkmarks are kept.",
+        "Pick a track that matches where you are today. You can switch any time; progress on that track is saved for when you come back.",
         "Work stations in order. Each milestone names the proof you should produce — check it off only when you have that artifact (repo, write-up, recording).",
         "Each station links to Library resources to learn from and Labs to practice in. Read a little, then build.",
         "Build at least three Portfolio projects. They become your interview stories and your proof of skill.",
