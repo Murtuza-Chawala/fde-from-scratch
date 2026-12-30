@@ -43,6 +43,16 @@ describe('diagnostic scoring', () => {
     Object.values(r.percentages).forEach((v) => assert.equal(v, 100));
   });
 
+  test('no fixed answer position reveals the top diagnostic score', () => {
+    const positions = diagnosticQuestions.map((q) =>
+      q.options.findIndex((o) => o.score === Math.max(...q.options.map((option) => option.score))));
+    for (const position of [0, 1, 2]) {
+      assert.equal(positions.filter((p) => p === position).length, 5);
+      const result = calculateDiagnosticResult(answerAll((scores) => scores[position]));
+      assert.ok(result.overallScore < 85, `answer position ${position + 1} scored ${result.overallScore}`);
+    }
+  });
+
   test('weakest answers recommend the entry track', () => {
     const r = calculateDiagnosticResult(answerAll((s) => Math.min(...s)));
     assert.equal(r.recommendedLevel, 'entry');

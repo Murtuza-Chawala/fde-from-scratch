@@ -40,9 +40,9 @@ export const diagnosticQuestions = [
     pillar: "software_engineering",
     text: "You are handed an undocumented Go or Python service you have never seen and asked to add a new REST endpoint by the end of the afternoon. What do you realistically do?",
     options: [
-      { text: "I would ask a teammate for a walkthrough or wait for some documentation before changing anything, because I am not sure where to start.", score: 1 },
       { text: "I find an existing endpoint that looks similar, copy its structure, and test my new endpoint by hand with curl or Postman.", score: 3 },
-      { text: "I locate the entry point and router, trace one existing request end to end, write a test that exercises the new route first, then implement it with the same error handling and validation conventions the codebase already uses.", score: 5 }
+      { text: "I locate the entry point and router, trace one existing request end to end, write a test that exercises the new route first, then implement it with the same error handling and validation conventions the codebase already uses.", score: 5 },
+      { text: "I would ask a teammate for a walkthrough or wait for some documentation before changing anything, because I am not sure where to start.", score: 1 }
     ]
   },
   {
@@ -50,9 +50,9 @@ export const diagnosticQuestions = [
     pillar: "software_engineering",
     text: "A customer asks for a working demo by tomorrow: a small web UI, an API, and a database holding a sample of their data. Starting from an empty folder, how long would that take you?",
     options: [
+      { text: "A few focused hours. I have a default stack I can set up from memory, I load the sample data early, and I spend most of the time on the one workflow the customer cares about.", score: 5 },
       { text: "Several days. Setting up the tooling, dependencies, and deployment is usually where I get stuck.", score: 1 },
-      { text: "About a full working day, using a stack I already know well, with basic styling and a few rough edges.", score: 3 },
-      { text: "A few focused hours. I have a default stack I can set up from memory, I load the sample data early, and I spend most of the time on the one workflow the customer cares about.", score: 5 }
+      { text: "About a full working day, using a stack I already know well, with basic styling and a few rough edges.", score: 3 }
     ]
   },
   {
@@ -60,8 +60,8 @@ export const diagnosticQuestions = [
     pillar: "software_engineering",
     text: "A customer's service crashes a few times a day, only under heavy load. You suspect a race condition or a memory leak. What does your investigation usually look like?",
     options: [
-      { text: "I restart it, give the container more memory or CPU, and read the application logs around the time of the crash.", score: 2 },
       { text: "I try to reproduce it with a load-testing tool, capture a heap or CPU profile, and look for shared state or locks that could be involved.", score: 4 },
+      { text: "I restart it, give the container more memory or CPU, and read the application logs around the time of the crash.", score: 2 },
       { text: "I reproduce it under load, compare profiles (heap, CPU, lock contention) between healthy and failing runs, run the race detector or equivalent tooling if the language has one, confirm the root cause, fix it, and add a stress test that would have caught it.", score: 5 }
     ]
   },
@@ -83,8 +83,8 @@ export const diagnosticQuestions = [
     text: "You are building a question-answering assistant over a company's confidential PDFs. Users complain that some answers are wrong or invented. What have you actually done in systems like this?",
     options: [
       { text: "I have split documents into fixed-size chunks, retrieved the top results by vector similarity, and passed them to the model with a prompt telling it to use only the context.", score: 2 },
-      { text: "I have tuned chunking to the document structure, combined keyword (BM25) and vector search, filtered by metadata such as document version, and asked the model to cite its sources.", score: 4 },
-      { text: "Beyond hybrid search and citations, I have built a labeled set of real questions, measured retrieval quality and answer faithfulness separately, added a reranker where it measurably helped, and used failure analysis to decide what to change next.", score: 5 }
+      { text: "Beyond hybrid search and citations, I have built a labeled set of real questions, measured retrieval quality and answer faithfulness separately, added a reranker where it measurably helped, and used failure analysis to decide what to change next.", score: 5 },
+      { text: "I have tuned chunking to the document structure, combined keyword (BM25) and vector search, filtered by metadata such as document version, and asked the model to cite its sources.", score: 4 }
     ]
   },
   {
@@ -92,9 +92,9 @@ export const diagnosticQuestions = [
     pillar: "data_ai_infra",
     text: "A dashboard query that used to take 2 seconds now takes 90. How would you approach it?",
     options: [
-      { text: "I can write SELECTs, JOINs, and GROUP BYs, but I would not know how to see why a query is slow, so I would ask a DBA.", score: 2 },
+      { text: "I would run EXPLAIN ANALYZE, compare estimated and actual row counts to spot stale statistics or a bad join order, look for unexpected sequential scans or missed partition pruning, and confirm the fix with the plan, not just the timing.", score: 5 },
       { text: "I would rewrite the query using CTEs or window functions where it helps, check whether the filtered columns are indexed, and test a few variations.", score: 4 },
-      { text: "I would run EXPLAIN ANALYZE, compare estimated and actual row counts to spot stale statistics or a bad join order, look for unexpected sequential scans or missed partition pruning, and confirm the fix with the plan, not just the timing.", score: 5 }
+      { text: "I can write SELECTs, JOINs, and GROUP BYs, but I would not know how to see why a query is slow, so I would ask a DBA.", score: 2 }
     ]
   },
 
@@ -104,9 +104,9 @@ export const diagnosticQuestions = [
     pillar: "enterprise_security",
     text: "A bank's security team tells you the target environment has no outbound internet access at all. How would you get your software installed and updated?",
     options: [
-      { text: "I have only deployed to the cloud with internet access, so I would need to research how this is done.", score: 1 },
       { text: "I would export the container images to tar files, move them through the bank's approved transfer process, load them on the host, and run them with Docker Compose.", score: 3 },
-      { text: "I would build a versioned offline bundle (signed images, checksums, dependency mirrors, Helm charts or manifests, install and upgrade scripts), push images into the bank's internal registry, confirm nothing in the software tries to call out, and agree with them how logs and support diagnostics leave the environment.", score: 5 }
+      { text: "I would build a versioned offline bundle (signed images, checksums, dependency mirrors, Helm charts or manifests, install and upgrade scripts), push images into the bank's internal registry, confirm nothing in the software tries to call out, and agree with them how logs and support diagnostics leave the environment.", score: 5 },
+      { text: "I have only deployed to the cloud with internet access, so I would need to research how this is done.", score: 1 }
     ]
   },
   {
@@ -114,8 +114,8 @@ export const diagnosticQuestions = [
     pillar: "enterprise_security",
     text: "The client wants login through their Okta or Microsoft Entra ID tenant, and analysts should only see rows and columns for their own region. What is your hands-on experience?",
     options: [
-      { text: "I understand SSO conceptually, but I have not configured SAML or OpenID Connect myself.", score: 2 },
       { text: "I have set up an OIDC authorization code flow and mapped group claims from the token to roles in the application.", score: 4 },
+      { text: "I understand SSO conceptually, but I have not configured SAML or OpenID Connect myself.", score: 2 },
       { text: "I have integrated SAML and OIDC with enterprise identity providers, handled user provisioning (for example SCIM) and token lifecycle, and enforced row and column restrictions in the data layer itself rather than only in the UI.", score: 5 }
     ]
   },
@@ -124,9 +124,9 @@ export const diagnosticQuestions = [
     pillar: "enterprise_security",
     text: "You are on a customer's Linux host behind their reverse proxy. Users get HTTP 502 Bad Gateway from an internal service. What do you check?",
     options: [
+      { text: "I start from the proxy error log to see why the upstream response failed (refused, reset, or malformed), then check the upstream address and port the proxy is configured with, DNS and firewall rules between them, the service's own health and logs, and the kernel log for OOM kills or restarts.", score: 5 },
       { text: "I check whether the process is running with `ps` and read the most recent container logs.", score: 2 },
-      { text: "I confirm the service is listening (`ss -tlnp`), call it directly on localhost with `curl -v`, check CPU, memory, and disk, and read the proxy's error log.", score: 4 },
-      { text: "I start from the proxy error log to see why the upstream response failed (refused, reset, or malformed), then check the upstream address and port the proxy is configured with, DNS and firewall rules between them, the service's own health and logs, and the kernel log for OOM kills or restarts.", score: 5 }
+      { text: "I confirm the service is listening (`ss -tlnp`), call it directly on localhost with `curl -v`, check CPU, memory, and disk, and read the proxy's error log.", score: 4 }
     ]
   },
 
@@ -136,9 +136,9 @@ export const diagnosticQuestions = [
     pillar: "decomp_problem_solving",
     text: "An interviewer says: 'A shipping company wants to cut empty container repositioning by 20%. How would you approach it?' What is your first move?",
     options: [
-      { text: "I start describing a machine learning model that predicts container demand at each port.", score: 1 },
+      { text: "I confirm who makes repositioning decisions today and how success is measured, then sketch the core entities (ports, depots, containers, bookings, voyages), the data that exists versus what is missing, a small first deliverable those planners would use, and how it rolls out.", score: 5 },
       { text: "I ask clarifying questions about container types, ports, the data available, and current operating constraints.", score: 3 },
-      { text: "I confirm who makes repositioning decisions today and how success is measured, then sketch the core entities (ports, depots, containers, bookings, voyages), the data that exists versus what is missing, a small first deliverable those planners would use, and how it rolls out.", score: 5 }
+      { text: "I start describing a machine learning model that predicts container demand at each port.", score: 1 }
     ]
   },
   {
@@ -157,8 +157,8 @@ export const diagnosticQuestions = [
     text: "A client insists on sub-millisecond queries and fully up-to-date, strongly consistent data across several terabytes. How do you respond?",
     options: [
       { text: "I agree to both and plan to work out the architecture during implementation.", score: 1 },
-      { text: "I explain that latency and consistency trade off against each other in distributed systems and ask them to choose which one matters more.", score: 3 },
-      { text: "I find out which users and decisions actually need each property, then propose different paths: strongly consistent writes where money or safety is involved, cached or replicated reads where slightly stale data is acceptable, with measured latency and freshness targets everyone signs off on.", score: 5 }
+      { text: "I find out which users and decisions actually need each property, then propose different paths: strongly consistent writes where money or safety is involved, cached or replicated reads where slightly stale data is acceptable, with measured latency and freshness targets everyone signs off on.", score: 5 },
+      { text: "I explain that latency and consistency trade off against each other in distributed systems and ask them to choose which one matters more.", score: 3 }
     ]
   },
 
@@ -168,8 +168,8 @@ export const diagnosticQuestions = [
     pillar: "client_diplomacy",
     text: "In a pilot meeting, the client's lead architect says in front of everyone: 'This is overcomplicated and overpriced. Our Python scripts already do this.' What do you do?",
     options: [
-      { text: "I explain why our platform's capabilities and benchmarks are better than scripts.", score: 1 },
       { text: "I say politely that the platform covers enterprise needs their scripts may not, and offer to compare the two.", score: 3 },
+      { text: "I explain why our platform's capabilities and benchmarks are better than scripts.", score: 1 },
       { text: "I ask what the scripts handle today and where they cause pain, agree on a concrete comparison using their own workload and success criteria, and look for a way to build on their scripts rather than replace them, so they have a stake in the outcome.", score: 5 }
     ]
   },
@@ -178,9 +178,9 @@ export const diagnosticQuestions = [
     pillar: "client_diplomacy",
     text: "Three days before a pilot goes live, a client executive asks for five significant new features. What do you do?",
     options: [
+      { text: "I ask what outcome is driving the request, estimate each feature with the team, and propose a plan: go live on schedule with the agreed scope (plus at most one small item if it is safe), then a dated follow-up phase for the rest, confirmed in writing.", score: 5 },
       { text: "I agree to keep them happy and try to fit everything in by working very long days.", score: 1 },
-      { text: "I decline and point to the scope agreed in the statement of work.", score: 2 },
-      { text: "I ask what outcome is driving the request, estimate each feature with the team, and propose a plan: go live on schedule with the agreed scope (plus at most one small item if it is safe), then a dated follow-up phase for the rest, confirmed in writing.", score: 5 }
+      { text: "I decline and point to the scope agreed in the statement of work.", score: 2 }
     ]
   },
   {
@@ -189,8 +189,8 @@ export const diagnosticQuestions = [
     text: "You are presenting your solution to the client's CTO and four of their senior engineers. How do you structure the session?",
     options: [
       { text: "I start with the architecture diagram, code, and database schema, since the audience is technical.", score: 2 },
-      { text: "I give an overview of the problem, show a demo, and leave the rest of the time for questions.", score: 3 },
-      { text: "I open with the decision I need and the result in their terms (time saved, risk removed, cost), show a short demo on their data, then go into the architecture and open trade-offs, asking the engineers to challenge specific choices.", score: 5 }
+      { text: "I open with the decision I need and the result in their terms (time saved, risk removed, cost), show a short demo on their data, then go into the architecture and open trade-offs, asking the engineers to challenge specific choices.", score: 5 },
+      { text: "I give an overview of the problem, show a demo, and leave the rest of the time for questions.", score: 3 }
     ]
   }
 ];
